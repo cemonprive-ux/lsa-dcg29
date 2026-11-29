@@ -41,11 +41,6 @@ h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.1;font-weight:700}
 .hello{background:linear-gradient(135deg,var(--navy) 0%,#243260 60%,var(--blue) 135%);border-radius:14px;padding:14px 16px;color:#fff;border-bottom:3px solid var(--accent)}
 .hello h1{font-size:24px}
 .hello p{color:rgba(255,255,255,.85);margin-top:8px;font-size:15px}
-.resume{display:flex;align-items:center;gap:12px;margin-top:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:10px 12px;color:#fff;min-height:44px}
-.resume:hover{color:#fff;background:rgba(255,255,255,.16)}
-.resume small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
-.resume b{font-weight:600;font-size:15px}
-.resume .g{flex:1;min-width:0}
 /* chapter list */
 .chs{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
 .ch{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:8px 12px 8px 8px;color:var(--text);box-shadow:var(--shadow);transition:.2s}
@@ -117,7 +112,6 @@ main{padding:34px 40px 40px}
 .hello h1{font-size:clamp(1.6rem,5vw,2.4rem)}
 .sec{margin:26px 0 12px}
 .hello p{font-size:17px;max-width:640px}
-.resume{max-width:460px}
 .chs{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 .ch{grid-template-columns:minmax(0,1fr);padding:0;overflow:hidden;align-items:stretch;gap:0}
 .ch .im{width:100%;height:140px;border-radius:0}
@@ -133,7 +127,7 @@ main{padding:34px 40px 40px}
 }
 @media(max-width:380px){.tabs a{font-size:10px}main{padding-left:12px;padding-right:12px}}
 </style>
-<script src="assets/app-nav.js"></script>
+<script src="assets/app-nav.js?v=2"></script>
 </head>
 <body>
 <div class="app">
@@ -160,10 +154,11 @@ pod:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14
 ppl:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
 check:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',
 leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/>',
+gram:'<path d="M3 18 7.5 6h1L13 18M4.6 14h6.8"/><circle cx="17.5" cy="14.5" r="3"/><path d="M20.5 11v7"/>',
 arr:'<path d="M9 6l6 6-6 6"/>',left:'<path d="M15 18l-6-6 6-6"/>',play:'<path d="M5 12h14M13 6l6 6-6 6"/>'
 };
 const ic=(n,s=20,w=2)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
-const T={met:'Méthodologie',prog:'Suivi',voc:'Vocabulaire',vid:'Vidéo',pod:'Podcast',art:'Article',bot:'1cours1bot',test:'Test'};
+const T={met:'Méthodologie',prog:'Suivi',voc:'Vocabulaire',vid:'Vidéo',pod:'Podcast',art:'Article',bot:'1cours1bot',test:'Test',gram:'Grammaire'};
 const PR=[{k:'prog',t:'Progression 2029',d:'Avancement du programme : chapitres étudiés, documents et points de langue.',h:'progression-dcg.html'}];
 const ME=[
 {k:'met',t:'UE 12 · Méthodologie de la synthèse',d:'Anglais des affaires, entraînement guidé en 8 étapes à la synthèse de documents.',h:'synthese_DCG_UE12.html'}];
@@ -174,23 +169,24 @@ const VO=[
 /* Rubrique Tests : à alimenter. Format : {k:'test',t:'Titre',d:'Description',h:'page.html',from:'2026-11-06T08:45:00+01:00'} ; « from » (facultatif) = date d'apparition. */
 const TE=[
 {k:'test',t:'Numbers, Dates & Measures',d:"Chiffres, dates et unités de mesure. Rattrapage réservé aux élèves absents : mercredi 25 novembre de 8 h à 9 h. Le code d'accès est donné en classe.",h:'https://dcg-numbers.cemonprive.workers.dev',from:'2026-11-20T08:59:00+01:00'}].filter(x=>!x.from||Date.now()>=Date.parse(x.from));
+/* Rubrique Grammaire : à alimenter. Format : {k:'gram',t:'Titre',d:'Description',h:'page.html'} */
+const GR=[];
 const GK=[
 {g:'Vidéos',k:'vid',t:'GB vs UK',h:'general-knowledge-dcg.html'},
 {g:'Podcasts',k:'pod',t:'Fifty States',h:'general-knowledge-dcg.html'},
 {g:'Articles',k:'art',t:'Brexit in a few words',h:'brexit.html?from=dcg'},
 {g:'Articles',k:'art',t:'Crashes, Collapses and Scandals',d:'Les crises financières de 1929 aux années 2020.',h:'financial-crises.html?from=dcg'},
 {g:'Articles',k:'art',t:'Midterms 2026: Democrats Take Control of Congress',h:'midterms-2026.html'}];
-const ALL=[...PR.map(x=>({...x,ct:'Progression'})),...ME.map(x=>({...x,ct:'Méthodologie'})),...VO.map(x=>({...x,ct:'Vocabulaire'})),...GK.map(x=>({...x,ct:'General Knowledge'})),...TE.map(x=>({...x,ct:'Tests'}))];
-const TABS=[['home','Accueil','home'],['methodo','Méthodo','ess'],['vocabulaire','Vocabulaire','voc'],['culture','Culture G','globe'],['tests','Tests','check']];
+const ALL=[...PR.map(x=>({...x,ct:'Progression'})),...ME.map(x=>({...x,ct:'Méthodologie'})),...VO.map(x=>({...x,ct:'Vocabulaire'})),...GK.map(x=>({...x,ct:'General Knowledge'})),...TE.map(x=>({...x,ct:'Tests'})),...GR.map(x=>({...x,ct:'Grammaire'}))];
+const TABS=[['home','Accueil','home'],['methodo','Méthodo','ess'],['vocabulaire','Vocabulaire','voc'],['culture','Culture G','globe'],['tests','Tests','check'],['grammaire','Grammaire','gram']];
 const route=()=>(location.hash.slice(1)||'home').split('/');
-document.addEventListener('click',e=>{const a=e.target.closest('a[data-t]');if(a)try{localStorage.setItem('dcg-last',JSON.stringify({t:a.dataset.t,h:a.getAttribute('href')}))}catch(_){}});
-const cls={met:'ess',prog:'read',voc:'voc',vid:'vid',pod:'vid',art:'read',bot:'sum',test:'ess'},ico={met:'ess',prog:'sum',voc:'voc',vid:'vid',pod:'pod',art:'read',bot:'voc',test:'check'};
-const row=x=>`<a class="r" href="${x.h}"${x.x?' target="_blank" rel="noopener"':` data-t="${x.t.replace(/"/g,'&quot;')}"`}><span class="ic ${cls[x.k]}">${ic(ico[x.k],19)}</span><span><small>${T[x.k]}</small><b>${x.t}${x.x?'<span class="ext">Externe ↗</span>':''}</b>${x.d?`<em class="dsc">${x.d}</em>`:''}</span><span class="ar">${ic('arr',18,2.4)}</span></a>`;
+const cls={met:'ess',prog:'read',voc:'voc',vid:'vid',pod:'vid',art:'read',bot:'sum',test:'ess',gram:'sum'},ico={met:'ess',prog:'sum',voc:'voc',vid:'vid',pod:'pod',art:'read',bot:'voc',test:'check',gram:'gram'};
+const row=x=>`<a class="r" href="${x.h}"${x.x?' target="_blank" rel="noopener"':''}><span class="ic ${cls[x.k]}">${ic(ico[x.k],19)}</span><span><small>${T[x.k]}</small><b>${x.t}${x.x?'<span class="ext">Externe ↗</span>':''}</b>${x.d?`<em class="dsc">${x.d}</em>`:''}</span><span class="ar">${ic('arr',18,2.4)}</span></a>`;
 const block=(id,title,n,items)=>`<div class="sec"><h2>${title}</h2><a href="#${id}">${n}</a></div><div class="res gridres compact">${items.map(row).join('')}</div>`;
 const foot=`<footer class="foot"><img class="l" src="assets/lsa-logo.png" alt="Logo LSA"><span>Lycée Sidoine Apollinaire · M. Blanchet</span><div class="visit-count" id="visitCount"></div></footer>`;
 const V={
-home(){let l=null;try{l=JSON.parse(localStorage.getItem('dcg-last'))}catch(_){}
-return `<section class="hello"><h1>DCG 29 <span>Toolbox</span></h1>${l?`<a class="resume" href="${l.h}"><span class="g"><small>Reprendre</small><b>${l.t}</b></span>${ic('play',20,2.4)}</a>`:''}</section>
+home(){
+return `<section class="hello"><h1>DCG 29 <span>Toolbox</span></h1></section>
 ${block('progression','Progression','1 fiche',PR)}${block('methodo','Méthodologie','1 outil',ME)}${block('vocabulaire','Vocabulaire','3 fiches',VO)}
 <div class="sec"><h2>Aussi</h2></div><div class="tiles">
 <a class="tile" href="#culture"><span class="ic">${ic('globe')}</span><b>General Knowledge</b></a>
@@ -200,10 +196,11 @@ methodo(){return `<h1>Méthodologie</h1><p class="lead">L'entraînement guidé �
 vocabulaire(){return `<h1>Vocabulaire</h1><p class="lead">Flashcards, QCM en contexte et phrases à compléter.</p><div class="res" style="margin-top:16px">${VO.map(row).join('')}</div>`},
 culture(){const gs=[...new Set(GK.map(x=>x.g))];return `<h1>General Knowledge</h1>${gs.map(g=>`<div class="sec"><h2>${g}</h2></div><div class="res gridres">${GK.filter(x=>x.g===g).map(row).join('')}</div>`).join('')}`},
 tests(){return `<h1>Tests</h1><p class="lead">Évaluations et entraînements en ligne.</p>`+(TE.length?`<div class="res" style="margin-top:16px">${TE.map(row).join('')}</div>`:`<p class="empty">Cette rubrique sera bientôt alimentée.</p>`)},
+grammaire(){return `<h1>Grammaire</h1><p class="lead">Points de grammaire : leçons et exercices.</p>`+(GR.length?`<div class="res" style="margin-top:16px">${GR.map(row).join('')}</div>`:`<p class="empty">Cette rubrique sera bientôt alimentée.</p>`)},
 recherche(){return `<h1>Recherche</h1><label class="sbox" style="margin-top:16px">${ic('search')}<input id="q" type="search" placeholder="Synthèse, link words, Brexit…" autocomplete="off"></label><div id="out" class="res" style="margin-top:14px"></div>`}
 };
 function chrome(cur){
-document.getElementById('tabs').innerHTML=TABS.map(([k,l,i])=>`<a href="#${k}" class="${cur===k?'on':''}">${ic(i,22)}${l}</a>`).join('')+`<a href="https://1cours1bot.fr" target="_blank" rel="noopener" aria-label="1cours1bot"><img class="tbot" src="assets/1c1b-icon.png" alt="">1c1b</a>`;
+document.getElementById('tabs').innerHTML=TABS.map(([k,l,i])=>`<a href="#${k}" class="${cur===k?'on':''}">${ic(i,22)}${l}</a>`).join('');
 document.getElementById('top').innerHTML=`<img src="assets/dcg-icon-180.png" alt=""><div class="tt"><b>DCG 29</b><small>LSA Toolbox · M. Blanchet</small></div><a class="ib" href="#recherche" aria-label="Rechercher">${ic('search',22)}</a>`;
 document.getElementById('side').innerHTML=`<div class="brand"><img src="assets/dcg-icon-180.png" alt=""><div><b>DCG 29</b><small>LSA Toolbox · M. Blanchet</small></div></div>
 <nav>${[TABS[0],['progression','Progression','sum'],...TABS.slice(1),['recherche','Recherche','search']].map(([k,l,i])=>`<a href="#${k}" class="${cur===k?'on':''}">${ic(i,19)}${l}</a>`).join('')}</nav>

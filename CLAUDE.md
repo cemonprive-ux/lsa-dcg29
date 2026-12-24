@@ -22,3 +22,16 @@ serveur de test Cloudflare, ou évaluation intégrée à une page du site) appli
 - rappeler à l'enseignant l'essai réel avant un test noté (Android dont Samsung, iPhone, ordinateur).
 
 Modifier ce fichier ne change pas le site : ne pas toucher à `version.json` pour cela.
+
+## Écran d'accès (identification des étudiants, 24/12/2026)
+
+La web app s'appelle « DCG » (et non plus « DCG 29 ») : porte d'entrée unique pour toutes les promotions DCG.
+Toutes les pages sauf `coach-grammaire.html` chargent `assets/auth-gate.js` avant `assets/app-nav.js`. Le script
+interroge le Worker Cloudflare `lsa-dcg-acces` (https://lsa-dcg-acces.cemonprive.workers.dev, base D1 `lsa-dcg-acces`).
+Classes au 24/12/2026 : « DCG28 » et « DCG29 » ; une nouvelle promotion s'ajoute par import dans la console (nouvelle
+classe), une promotion sortante se supprime depuis la console. Console enseignant « DCG-Prof » :
+https://lsa-dcg-acces.cemonprive.workers.dev/prof. Sources du Worker : dossier `worker-acces/` (pas de `version.json`
+pour une modification limitée à ce dossier). Secrets `ADMIN_PASSWORD` et `HASH_SECRET` : uniquement dans Cloudflare,
+jamais dans le dépôt. Toute nouvelle page HTML du site doit inclure `<script src="assets/auth-gate.js?v=1"></script>`
+juste avant le script `app-nav.js`. L'adresse du site reste `cemonprive-ux.github.io/lsa-dcg29/` (changer le nom du
+dépôt casserait les applications déjà installées sur les écrans d'accueil).

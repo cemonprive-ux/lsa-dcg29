@@ -32,6 +32,13 @@ Classes au 24/12/2026 : « DCG28 » et « DCG29 » ; une nouvelle promotion s'aj
 classe), une promotion sortante se supprime depuis la console. Console enseignant « DCG-Prof » :
 https://lsa-dcg-acces.cemonprive.workers.dev/prof. Sources du Worker : dossier `worker-acces/` (pas de `version.json`
 pour une modification limitée à ce dossier). Secrets `ADMIN_PASSWORD` et `HASH_SECRET` : uniquement dans Cloudflare,
-jamais dans le dépôt. Toute nouvelle page HTML du site doit inclure `<script src="assets/auth-gate.js?v=1"></script>`
+jamais dans le dépôt. Toute nouvelle page HTML du site doit inclure `<script src="assets/auth-gate.js?v=3"></script>`
 juste avant le script `app-nav.js`. L'adresse du site reste `cemonprive-ux.github.io/lsa-dcg29/` (changer le nom du
 dépôt casserait les applications déjà installées sur les écrans d'accueil).
+
+## Temps par rubrique (31/12/2026)
+
+`auth-gate.js` envoie à `/api/session` la rubrique de chaque page (`rubrique`) : « Accueil » pour `index.html`, sinon la
+catégorie (`ct`) de la ressource cliquée dans `ALL` de l'accueil, mémorisée dans `sessionStorage` (clé `lsa-rub`).
+La base D1 a une colonne `consultations.rubrique` ; la console (onglet Journaux) affiche le temps par élève et par
+rubrique et l'export Excel a une feuille « Temps par rubrique ».
